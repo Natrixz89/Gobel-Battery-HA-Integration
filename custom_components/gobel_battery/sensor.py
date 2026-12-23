@@ -12,6 +12,7 @@ from homeassistant.util import dt as dt_util
 
 from .const import DOMAIN, BMS_TYPE_JK_PB, BMS_TYPE_PACE_LV, BMS_TYPE_PACE_LV_WIFI
 from .pace_config import FIELDS, READ_ONLY
+from .pack_values import cell_resistance, find_pack
 from .stale_entities import pack_is_fresh, remove_stale
 from .steady import ENERGY_DIGITS, POWER_DIGITS, ClockHold, StepHold, rounded
 
@@ -328,6 +329,29 @@ JK_CONFIG_SENSORS = {
     },
 }
 
+# JK dynamic frame: values that only this BMS reports.
+JK_TELEMETRY_SENSORS = {
+    "cell_voltage_avg": {
+        "name": "Cell Voltage Average",
+        "key": "cell_voltage_avg",
+        "unit": "mV",
+        "device_class": SensorDeviceClass.VOLTAGE,
+        "state_class": SensorStateClass.MEASUREMENT,
+        "icon": "mdi:sine-wave",
+        "category": EntityCategory.DIAGNOSTIC,
+        "precision": 0,
+    },
+    "run_time": {
+        "name": "Runtime",
+        "key": "view_run_time",
+        "unit": "s",
+        "device_class": SensorDeviceClass.DURATION,
+        "state_class": SensorStateClass.TOTAL_INCREASING,
+        "icon": "mdi:timer-outline",
+        "category": EntityCategory.DIAGNOSTIC,
+    },
+}
+
 PACE_COUNTER_SENSORS = {
     "cumulative_charge_ah": {
         "name": "Cumulative Charge",
@@ -430,6 +454,7 @@ async def async_setup_entry(
             if coordinator.bms_type == BMS_TYPE_JK_PB:
                 extra.update(CURRENT_LIMIT_SENSORS)
                 extra.update(JK_CONFIG_SENSORS)
+                extra.update(JK_TELEMETRY_SENSORS)
             elif coordinator.bms_type != BMS_TYPE_PACE_LV_WIFI:
                 extra.update(_pace_configuration_sensors())
                 extra.update(_pace_readonly_sensors())
@@ -469,6 +494,12 @@ async def async_setup_entry(
                 if voltage is None or not _take(pack_id, f"cell_{cell_idx}"):
                     continue
                 new_entities.append(GobelBatteryCellVoltageSensor(coordinator, pack_id, cell_idx))
+
+            # A slot the BMS reports out of range is None: the entity exists and shows unknown.
+            if coordinator.bms_type == BMS_TYPE_JK_PB:
+                for cell_idx in range(1, len(pack_data.get("cell_resistances") or []) + 1):
+                    if _take(pack_id, f"cell_{cell_idx}_resistance"):
+                        new_entities.append(GobelBatteryCellResistanceSensor(coordinator, pack_id, cell_idx))
 
             for temp_idx, reading in enumerate(pack_data.get("temperatures") or [], start=1):
                 if reading is None or not _take(pack_id, f"temp_{temp_idx}"):
@@ -567,7 +598,8 @@ def _drop_missing_probes(hass, entry, coordinator, registered, pack_id, marker, 
     for unique_id in remove_stale(
         registry, coordinator.stale_watch, f"{marker}_{pack_id}", coordinator.poll_number, candidates, present_ids
     ):
-        registered.discard((pack_id, f"{marker}_{numbers[unique_id]}"))
+        suffix = "_resistance" if unique_id.endswith("_resistance") else ""
+        registered.discard((pack_id, f"{marker}_{numbers[unique_id]}{suffix}"))
 
 # Last digit of the voltages that flicker (pack and total in V, cells in mV). A one-digit change waits until it is steady.
 OVERALL_STEPS = {
@@ -581,6 +613,7 @@ PACK_STEPS = {
     "cell_voltage_max": 1,
     "cell_voltage_min": 1,
     "cell_voltage_diff": 1,
+    "cell_voltage_avg": 1,
 }
 CELL_STEP = 1  # mV
 
@@ -871,6 +904,41 @@ class GobelBatteryCellVoltageSensor(CoordinatorEntity, SensorEntity):
             return voltages[self.cell_index - 1]
 
         return None
+
+class GobelBatteryCellResistanceSensor(CoordinatorEntity, SensorEntity):
+    """Wire resistance of a single cell, reported by the JK BMS."""
+
+    def __init__(self, coordinator, pack_id, cell_index):
+        """Initialize cell resistance sensor."""
+        super().__init__(coordinator)
+        self.pack_id = pack_id
+        self.cell_index = cell_index
+        self._attr_has_entity_name = True
+        self._attr_translation_key = "cell_resistance"
+        self._attr_translation_placeholders = {"index": f"{cell_index:02d}"}
+        self._attr_unique_id = f"{coordinator.entry.entry_id}_pack_{pack_id}_cell_{cell_index}_resistance"
+        self._attr_native_unit_of_measurement = "mΩ"
+        self._attr_state_class = SensorStateClass.MEASUREMENT
+        self._attr_icon = "mdi:omega"
+        self._attr_entity_category = EntityCategory.DIAGNOSTIC
+
+    @property
+    def device_info(self):
+        """Return device info for individual pack child device."""
+        return self.coordinator.pack_device_info(self.pack_id)
+
+    def _pack(self):
+        return find_pack((self.coordinator.data or {}).get("analog"), self.pack_id)
+
+    @property
+    def available(self) -> bool:
+        """Return True if entity is available."""
+        return super().available and self._pack() is not None
+
+    @property
+    def native_value(self):
+        """The resistance in mΩ, or None when the BMS did not report this cell."""
+        return cell_resistance(self._pack(), self.cell_index)
 
 class GobelBatteryTemperatureSensor(CoordinatorEntity, SensorEntity):
     """Sensor representing temperature of a single probe inside a battery pack."""
