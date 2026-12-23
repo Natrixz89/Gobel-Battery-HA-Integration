@@ -180,6 +180,10 @@ async def async_setup_entry(
                     continue
                 new_entities.append(GobelBatteryBalanceSensor(coordinator, pack_id, key, name))
 
+            for cell_idx in range(1, len(warning_pack.get("cell_balancing") or []) + 1):
+                if _take(pack_id, f"cell_balancing_{cell_idx}"):
+                    new_entities.append(GobelBatteryCellBalancingSensor(coordinator, pack_id, cell_idx))
+
             # Only rounds that really read the pack count towards removing an entity.
             if pack_is_fresh(data, "warning", pack_id):
                 _drop_absent_status(hass, entry, coordinator, pack_id, present_keys, registered)
@@ -393,6 +397,39 @@ class GobelBatteryIndexedWarningSensor(CoordinatorEntity, BinarySensorEntity):
         if isinstance(value, str):
             return value.strip().lower() not in _NORMAL_WARNING
         return bool(value)
+
+
+class GobelBatteryCellBalancingSensor(CoordinatorEntity, BinarySensorEntity):
+    """On while the Pace/TDT BMS balances this cell, passively or actively."""
+
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+
+    def __init__(self, coordinator, pack_id, cell_index):
+        super().__init__(coordinator)
+        self.pack_id = pack_id
+        self.cell_index = cell_index
+        self._attr_has_entity_name = True
+        self._attr_translation_key = "cell_balancing"
+        self._attr_translation_placeholders = {"index": f"{cell_index:02d}"}
+        self._attr_unique_id = f"{coordinator.entry.entry_id}_pack_{pack_id}_cell_{cell_index}_balancing"
+        self._attr_icon = "mdi:scale-balance"
+
+    @property
+    def device_info(self):
+        return self.coordinator.pack_device_info(self.pack_id)
+
+    def _cells(self):
+        pack = find_pack((self.coordinator.data or {}).get("warning"), self.pack_id)
+        return (pack or {}).get("cell_balancing") or []
+
+    @property
+    def available(self) -> bool:
+        return super().available and self.cell_index <= len(self._cells())
+
+    @property
+    def is_on(self):
+        cells = self._cells()
+        return bool(cells[self.cell_index - 1]) if self.cell_index <= len(cells) else None
 
 
 class GobelBatteryBalanceSensor(CoordinatorEntity, BinarySensorEntity):

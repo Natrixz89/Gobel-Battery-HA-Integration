@@ -100,3 +100,16 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry):
 async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
     """Delete the energy file of a removed entry; a new entry starts from zero."""
     await energy_store(hass, entry.entry_id).async_remove()
+
+
+async def async_remove_config_entry_device(
+    hass: HomeAssistant, entry: ConfigEntry, device_entry: dr.DeviceEntry
+) -> bool:
+    """Let the user delete a pack the BMS no longer reports. The bank device always stays."""
+    coordinator = hass.data.get(DOMAIN, {}).get(entry.entry_id)
+    data = (coordinator.data if coordinator else None) or {}
+    in_use = {f"{entry.entry_id}_total"}
+    for kind in ("analog", "warning"):
+        for index, pack in enumerate(data.get(kind) or []):
+            in_use.add(f"{entry.entry_id}_pack_{pack.get('pack_id', index)}")
+    return not any(domain == DOMAIN and ident in in_use for domain, ident in device_entry.identifiers)

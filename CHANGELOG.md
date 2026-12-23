@@ -4,6 +4,20 @@ description:
 
 # Changelog
 
+## [2.5.0] - 2026-12-23
+Combines four forks of fancyui/Gobel-Battery-HA-Integration. The base is Bascht74 2.4.27.
+### Added
+-   [JKBMS] Per pack, from francismacomber's fork: resistance of each cell, average cell voltage, runtime, and the charge, discharge and balance MOS states.
+-   [PACE RS232/TDT] One balancing sensor per cell, from samuelolteanu's fork.
+-   A pack device that the BMS no longer reports can be deleted in Home Assistant, from samuelolteanu's fork.
+### Fixed
+-   [JKBMS] A cell resistance outside 0..1000 mΩ no longer drops the cells after it. That cell shows unknown (francismacomber).
+### Not taken over
+-   alex1702's JK power sign fix is the same as the one already here; the renamed integration domain is left out.
+-   samuelolteanu's serial reconnect would run next to the JK listener's own reconnect. The reconfigure dialog here is Bascht74's.
+
+---------------
+
 ## [2.4.27] - 2026-10-18
 ### Fixed
 -   Over TCP, a single read now ends when its short wait is over (Pace poll 0.4 s, settings read 0.35 s). Before, a silent BMS could hold one read for the full 3 s socket timeout. A reply that has already started still waits for its rest, so a frame split over two TCP parts arrives whole.

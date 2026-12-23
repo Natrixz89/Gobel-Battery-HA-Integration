@@ -10,6 +10,12 @@ description: Native Home Assistant Integration for Gobel Power Battery BMS
 
 The ultimate Home Assistant custom integration for smart energy storage monitoring. This integration communicates directly with your LiFePO4 battery banks running Pace BMS, JK BMS, or TDT BMS hardware, registering them as native entities in Home Assistant.
 
+> **About this fork**: it combines the work of several forks of [fancyui/Gobel-Battery-HA-Integration](https://github.com/fancyui/Gobel-Battery-HA-Integration):
+> * [Bascht74](https://github.com/Bascht74/Gobel-Battery-HA-Integration): the base of this version, with energy sensors, limits, reconnect, reconfigure and changeable Pace/TDT settings.
+> * [francismacomber](https://github.com/francismacomber/Gobel-Battery-HA-Integration): JK cell resistances, average cell voltage, runtime and MOS states.
+> * [samuelolteanu](https://github.com/samuelolteanu/Gobel-Battery-HA-Integration): per-cell balancing for Pace RS232/TDT and removable stale packs.
+> * [alex1702](https://github.com/alex1702/Gobel-Battery-HA-Integration): JK discharge power sign (the same fix as in Bascht74's fork).
+
 Unlike the previous Add-on version, this integration **does not require an MQTT broker**. It sets up device and sensor entities directly inside Home Assistant, supporting multi-device setups (e.g. multiple battery banks with different IPs/serial ports) via the visual configuration UI.
 
 ---
@@ -53,7 +59,7 @@ Unlike the previous Add-on version, this integration **does not require an MQTT 
 1. Ensure [HACS (Home Assistant Community Store)](https://hacs.xyz/) is installed.
 2. Go to **HACS -> Integrations** in Home Assistant.
 3. Click the three dots in the top-right corner and select **Custom repositories**.
-4. Paste the URL of this repository: `https://github.com/Bascht74/Gobel-Battery-HA-Integration`
+4. Paste the URL of this repository: `https://github.com/Natrixz89/Gobel-Battery-HA-Integration`
 5. Select **Integration** as the Category and click **Add**.
 6. Find the **Gobel Battery Monitor** integration in HACS and click **Download**.
 7. Restart Home Assistant.
