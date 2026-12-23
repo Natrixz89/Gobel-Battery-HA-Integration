@@ -362,6 +362,99 @@
       "protocol_mode": {
         "name": "协议模式"
       },
+      "jk_cell_uvp_recovery": {
+        "name": "单体欠压恢复"
+      },
+      "jk_cell_ovp_recovery": {
+        "name": "单体过压恢复"
+      },
+      "jk_soc_100_voltage": {
+        "name": "SOC 100% 电压"
+      },
+      "jk_soc_0_voltage": {
+        "name": "SOC 0% 电压"
+      },
+      "jk_power_off_voltage": {
+        "name": "系统关机电压"
+      },
+      "jk_smart_sleep_voltage": {
+        "name": "智能休眠电压"
+      },
+      "jk_smart_sleep_time": {
+        "name": "智能休眠时间"
+      },
+      "jk_balance_start_voltage": {
+        "name": "均衡起始电压"
+      },
+      "jk_balance_trigger_voltage": {
+        "name": "均衡触发压差"
+      },
+      "jk_max_balance_current": {
+        "name": "最大均衡电流"
+      },
+      "jk_charge_ocp_delay": {
+        "name": "充电过流延时"
+      },
+      "jk_charge_ocp_recovery": {
+        "name": "充电过流恢复延时"
+      },
+      "jk_discharge_ocp_delay": {
+        "name": "放电过流延时"
+      },
+      "jk_discharge_ocp_recovery": {
+        "name": "放电过流恢复延时"
+      },
+      "jk_short_circuit_delay": {
+        "name": "短路保护延时"
+      },
+      "jk_short_circuit_recovery": {
+        "name": "短路恢复延时"
+      },
+      "jk_precharge_delay": {
+        "name": "预充延时"
+      },
+      "jk_charge_otp": {
+        "name": "充电过温保护值"
+      },
+      "jk_charge_otp_recovery": {
+        "name": "充电过温恢复值"
+      },
+      "jk_charge_utp": {
+        "name": "充电低温保护值"
+      },
+      "jk_charge_utp_recovery": {
+        "name": "充电低温恢复值"
+      },
+      "jk_discharge_otp": {
+        "name": "放电过温保护值"
+      },
+      "jk_discharge_otp_recovery": {
+        "name": "放电过温恢复值"
+      },
+      "jk_mos_otp": {
+        "name": "MOS过温保护值"
+      },
+      "jk_mos_otp_recovery": {
+        "name": "MOS过温恢复值"
+      },
+      "jk_cell_count": {
+        "name": "单体数量设置"
+      },
+      "jk_cell_capacity": {
+        "name": "单体设计容量"
+      },
+      "jk_device_address": {
+        "name": "设备地址"
+      },
+      "fault_count": {
+        "name": "故障次数"
+      },
+      "system_uptime": {
+        "name": "系统运行时间"
+      },
+      "cycle_capacity": {
+        "name": "累计循环容量"
+      },
       "packs_count": {
         "name": "{device} 电池包数量"
       },
@@ -561,6 +654,45 @@
       },
       "balancing_status_active_2": {
         "name": "主动均衡 2 开启"
+      },
+      "jk_charge_switch": {
+        "name": "充电开关设置"
+      },
+      "jk_discharge_switch": {
+        "name": "放电开关设置"
+      },
+      "jk_balance_switch": {
+        "name": "均衡开关设置"
+      },
+      "jk_heating_function": {
+        "name": "加热功能"
+      },
+      "jk_temp_sensors_disabled": {
+        "name": "温度传感器已禁用"
+      },
+      "jk_gps_heartbeat": {
+        "name": "GPS心跳"
+      },
+      "jk_port_switch_rs485": {
+        "name": "端口切换RS485"
+      },
+      "jk_lcd_always_on": {
+        "name": "LCD常亮"
+      },
+      "jk_special_charger": {
+        "name": "专用充电器模式"
+      },
+      "jk_smart_sleep_function": {
+        "name": "智能休眠功能"
+      },
+      "jk_pcl_module_disabled": {
+        "name": "PCL模块已禁用"
+      },
+      "jk_timed_data_storage": {
+        "name": "定时存储数据"
+      },
+      "jk_charging_float_mode": {
+        "name": "充电浮充模式"
       }
     },
     "number": {

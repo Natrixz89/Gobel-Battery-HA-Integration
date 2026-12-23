@@ -9,6 +9,7 @@ from homeassistant.helpers.entity import EntityCategory
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .const import BMS_TYPE_JK_PB, DOMAIN
+from .jk_values import JK_SETTING_FLAGS, setting_flag
 from .pack_values import MOS_STATE_KEYS, find_pack, mos_state
 from .stale_entities import pack_is_fresh, remove_stale
 
@@ -143,6 +144,9 @@ async def async_setup_entry(
                 for key in MOS_STATE_KEYS:
                     if mos_state(analog, key) is not None and _take(pack_id, key):
                         new_entities.append(GobelBatteryMosBinarySensor(coordinator, pack_id, key))
+                for key in JK_SETTING_FLAGS:
+                    if setting_flag(analog, key) is not None and _take(pack_id, key):
+                        new_entities.append(GobelBatteryJkSettingSensor(coordinator, pack_id, key))
             cell_warnings = warning_pack.get("cell_voltage_warnings") or []
             temp_warnings = warning_pack.get("temp_sensor_warnings") or []
             temps = (analog or {}).get("temperatures") or []
@@ -340,6 +344,17 @@ class GobelBatteryMosBinarySensor(CoordinatorEntity, BinarySensorEntity):
     @property
     def is_on(self):
         return mos_state(self._pack(), self._key)
+
+
+class GobelBatteryJkSettingSensor(GobelBatteryMosBinarySensor):
+    """An on/off setting of the JK BMS. Read-only."""
+
+    _attr_device_class = None
+    _attr_icon = "mdi:cog-outline"
+
+    @property
+    def is_on(self):
+        return setting_flag(self._pack(), self._key)
 
 
 class GobelBatteryIndexedWarningSensor(CoordinatorEntity, BinarySensorEntity):

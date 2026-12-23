@@ -4,6 +4,18 @@ description:
 
 # Changelog
 
+## [2.6.0] - 2026-12-23
+### Added
+-   [JKBMS] The remaining BMS settings of each pack, read-only: 28 sensors (balance, sleep, delay, temperature and recovery values) and 13 on/off settings.
+-   [JKBMS] Fault count, system uptime, BMS clock and total cycle capacity. The BMS counts that capacity itself, in Ah, charge through the battery over its whole life.
+### Changed
+-   [JKBMS] Temperature 03 is no longer created while it only repeats the MOS temperature, and Temperature 06, which was the MOS temperature, is gone. Use MOS Temperature. The other probes keep their number. If probe 3 differs from the MOS temperature by 1 °C or more it is a real probe and is shown.
+### Fixed
+-   [JKBMS] The connection is opened again after 45 s in which data arrives but holds no readable frame. Before, only complete silence did that.
+-   [JKBMS] The settings of every pack are shown, also when RS232 was left as the port in the setup. Before, only the first pack had them.
+
+---------------
+
 ## [2.5.0] - 2026-12-23
 Combines four forks of fancyui/Gobel-Battery-HA-Integration. The base is Bascht74 2.4.27.
 ### Added

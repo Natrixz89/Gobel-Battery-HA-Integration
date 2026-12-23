@@ -73,9 +73,11 @@ def test_existing_pack_values_unchanged(loaded_bms, pack_id):
     """The keys the existing 57 per-pack entities read are still produced as before."""
     pack = _pack(loaded_bms.get_analog_data(), pack_id)
     assert len(pack["cell_voltages"]) == 16
-    # bat1, bat2, bat3, bat4, bat5, MOS all parse on this firmware -> six temperatures
-    assert len(pack["temperatures"]) == 6
-    assert pack["temperatures"][2] == pack["temperatures"][5]   # temperature_03 duplicates _06 (MOS)
+    # Five fixed probe slots. Probe 3 repeats the MOS temperature on these packs, so it stays empty.
+    assert len(pack["temperatures"]) == 5
+    assert [slot for slot, temp in enumerate(pack["temperatures"], start=1) if temp is None] == [3]
+    assert pack["view_num_temps"] == 4
+    assert pack["view_mos_temperature"] == {0: 19.3, 1: 18.9}[pack_id]
     for key in ("view_voltage", "view_current", "view_power", "view_SOC", "view_SOH",
                 "view_remain_capacity", "view_full_capacity", "view_cycle_number",
                 "view_balance_current"):

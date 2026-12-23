@@ -362,6 +362,99 @@
       "protocol_mode": {
         "name": "Mode de protocole"
       },
+      "jk_cell_uvp_recovery": {
+        "name": "Rétablissement sous-tension cellule"
+      },
+      "jk_cell_ovp_recovery": {
+        "name": "Rétablissement surtension cellule"
+      },
+      "jk_soc_100_voltage": {
+        "name": "Tension SOC 100 %"
+      },
+      "jk_soc_0_voltage": {
+        "name": "Tension SOC 0 %"
+      },
+      "jk_power_off_voltage": {
+        "name": "Tension d'arrêt"
+      },
+      "jk_smart_sleep_voltage": {
+        "name": "Tension de veille intelligente"
+      },
+      "jk_smart_sleep_time": {
+        "name": "Délai de veille intelligente"
+      },
+      "jk_balance_start_voltage": {
+        "name": "Tension de début d'équilibrage"
+      },
+      "jk_balance_trigger_voltage": {
+        "name": "Tension de déclenchement d'équilibrage"
+      },
+      "jk_max_balance_current": {
+        "name": "Courant d'équilibrage maximal"
+      },
+      "jk_charge_ocp_delay": {
+        "name": "Délai surintensité de charge"
+      },
+      "jk_charge_ocp_recovery": {
+        "name": "Délai de rétablissement surintensité de charge"
+      },
+      "jk_discharge_ocp_delay": {
+        "name": "Délai surintensité de décharge"
+      },
+      "jk_discharge_ocp_recovery": {
+        "name": "Délai de rétablissement surintensité de décharge"
+      },
+      "jk_short_circuit_delay": {
+        "name": "Délai court-circuit"
+      },
+      "jk_short_circuit_recovery": {
+        "name": "Délai de rétablissement court-circuit"
+      },
+      "jk_precharge_delay": {
+        "name": "Délai de précharge"
+      },
+      "jk_charge_otp": {
+        "name": "Limite haute de température de charge"
+      },
+      "jk_charge_otp_recovery": {
+        "name": "Rétablissement température haute de charge"
+      },
+      "jk_charge_utp": {
+        "name": "Limite basse de température de charge"
+      },
+      "jk_charge_utp_recovery": {
+        "name": "Rétablissement température basse de charge"
+      },
+      "jk_discharge_otp": {
+        "name": "Limite haute de température de décharge"
+      },
+      "jk_discharge_otp_recovery": {
+        "name": "Rétablissement température haute de décharge"
+      },
+      "jk_mos_otp": {
+        "name": "Limite haute de température MOSFET"
+      },
+      "jk_mos_otp_recovery": {
+        "name": "Rétablissement température haute MOSFET"
+      },
+      "jk_cell_count": {
+        "name": "Nombre de cellules configuré"
+      },
+      "jk_cell_capacity": {
+        "name": "Capacité nominale des cellules"
+      },
+      "jk_device_address": {
+        "name": "Adresse de l'appareil"
+      },
+      "fault_count": {
+        "name": "Nombre de défauts"
+      },
+      "system_uptime": {
+        "name": "Durée depuis le démarrage"
+      },
+      "cycle_capacity": {
+        "name": "Capacité totale cyclée"
+      },
       "packs_count": {
         "name": "{device} Nombre de packs"
       },
@@ -561,6 +654,45 @@
       },
       "balancing_status_active_2": {
         "name": "Équilibrage actif 2 actif"
+      },
+      "jk_charge_switch": {
+        "name": "Réglage interrupteur de charge"
+      },
+      "jk_discharge_switch": {
+        "name": "Réglage interrupteur de décharge"
+      },
+      "jk_balance_switch": {
+        "name": "Réglage interrupteur d'équilibrage"
+      },
+      "jk_heating_function": {
+        "name": "Fonction chauffage"
+      },
+      "jk_temp_sensors_disabled": {
+        "name": "Capteurs de température désactivés"
+      },
+      "jk_gps_heartbeat": {
+        "name": "Signal GPS"
+      },
+      "jk_port_switch_rs485": {
+        "name": "Commutation de port RS485"
+      },
+      "jk_lcd_always_on": {
+        "name": "LCD toujours allumé"
+      },
+      "jk_special_charger": {
+        "name": "Mode chargeur spécial"
+      },
+      "jk_smart_sleep_function": {
+        "name": "Fonction veille intelligente"
+      },
+      "jk_pcl_module_disabled": {
+        "name": "Module PCL désactivé"
+      },
+      "jk_timed_data_storage": {
+        "name": "Stockage périodique des données"
+      },
+      "jk_charging_float_mode": {
+        "name": "Mode de charge floating"
       }
     },
     "number": {
