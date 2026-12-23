@@ -12,6 +12,7 @@ from homeassistant.util import dt as dt_util
 
 from .const import DOMAIN, BMS_TYPE_JK_PB, BMS_TYPE_PACE_LV, BMS_TYPE_PACE_LV_WIFI
 from .pace_config import FIELDS, READ_ONLY
+from .jk_values import JK_SETTINGS
 from .pack_values import cell_resistance, find_pack
 from .stale_entities import pack_is_fresh, remove_stale
 from .steady import ENERGY_DIGITS, POWER_DIGITS, ClockHold, StepHold, rounded
@@ -22,6 +23,7 @@ _DEVICE_CLASS = {
     "voltage": SensorDeviceClass.VOLTAGE,
     "current": SensorDeviceClass.CURRENT,
     "temperature": SensorDeviceClass.TEMPERATURE,
+    "duration": SensorDeviceClass.DURATION,
 }
 
 
@@ -350,7 +352,64 @@ JK_TELEMETRY_SENSORS = {
         "icon": "mdi:timer-outline",
         "category": EntityCategory.DIAGNOSTIC,
     },
+    "system_uptime": {
+        "name": "System Uptime",
+        "key": "view_system_uptime",
+        "unit": "h",
+        "device_class": SensorDeviceClass.DURATION,
+        "state_class": SensorStateClass.MEASUREMENT,
+        "icon": "mdi:clock-start",
+        "category": EntityCategory.DIAGNOSTIC,
+        "precision": 1,
+    },
+    "bms_clock": {
+        "name": "BMS Clock",
+        "key": "view_bms_clock",
+        "unit": None,
+        "device_class": None,
+        "state_class": None,
+        "icon": "mdi:clock-outline",
+        "category": EntityCategory.DIAGNOSTIC,
+    },
+    "fault_count": {
+        "name": "Fault Count",
+        "key": "view_fault_count",
+        "unit": None,
+        "device_class": None,
+        "state_class": SensorStateClass.MEASUREMENT,
+        "icon": "mdi:alert-circle-outline",
+        "category": EntityCategory.DIAGNOSTIC,
+    },
+    # Charge that went through the battery, counted by the BMS itself.
+    "cycle_capacity": {
+        "name": "Total Cycle Capacity",
+        "key": "view_cycle_capacity",
+        "unit": "Ah",
+        "device_class": None,
+        "state_class": SensorStateClass.TOTAL_INCREASING,
+        "icon": "mdi:battery-sync",
+        "category": EntityCategory.DIAGNOSTIC,
+        "precision": 1,
+    },
 }
+
+# The other JK settings. A setting has no statistics, so there is no state class.
+JK_CONFIG_SENSORS.update(
+    {
+        metric: {
+            "name": metric,
+            "key": key,
+            "unit": unit,
+            "device_class": _DEVICE_CLASS.get(device_class),
+            "state_class": None,
+            "icon": icon,
+            "category": EntityCategory.DIAGNOSTIC,
+            "setting": True,
+            "precision": precision,
+        }
+        for metric, key, unit, device_class, icon, precision in JK_SETTINGS
+    }
+)
 
 PACE_COUNTER_SENSORS = {
     "cumulative_charge_ah": {
@@ -736,7 +795,7 @@ class GobelBatteryPackSensor(CoordinatorEntity, SensorEntity):
         self._attr_state_class = state_class
         self._attr_icon = icon
         self._attr_entity_category = category
-        if precision is not None:
+        if precision is not None and (unit or device_class or state_class):
             self._attr_suggested_display_precision = precision
 
     @property

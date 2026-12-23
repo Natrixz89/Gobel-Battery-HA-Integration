@@ -10,6 +10,7 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry
 from conftest import EXPECTED_AVG, EXPECTED_MAX_CELL, EXPECTED_MIN_CELL, EXPECTED_RESISTANCES, EXPECTED_RUNTIME
 from custom_components.gobel_battery import async_remove_config_entry_device, coordinator as coordinator_module
 from custom_components.gobel_battery.const import DOMAIN
+from custom_components.gobel_battery.jk_values import JK_SETTING_FLAGS, JK_SETTINGS
 
 
 @pytest.fixture
@@ -22,7 +23,7 @@ async def jk(hass, enable_custom_integrations, loaded_bms):
             "device_name": "Gobel Battery",
             "bms_type": "JK_PB",
             "connection_type": "ethernet",
-            "battery_port": "rs485",
+            "battery_port": "rs232",  # what the setup dialog offers first; JK must work with it
             "ip_address": "192.0.2.10",
             "ip_port": 8899,
         },
@@ -138,3 +139,42 @@ async def test_only_a_pack_that_is_gone_can_be_deleted(hass, jk):
             item for item in dr.async_entries_for_config_entry(devices, entry.entry_id) if ident in item.identifiers
         )
         assert await async_remove_config_entry_device(hass, entry, device) is False
+
+
+@pytest.mark.parametrize("pack", [0, 1])
+async def test_every_pack_shows_all_its_settings(hass, jk, pack):
+    entry, _coordinator, bms = jk
+    for metric, key, unit, *_rest in JK_SETTINGS:
+        state = _state(hass, entry, "sensor", f"pack_{pack}_{metric}")
+        assert float(state.state) == float(next(
+            item for item in bms.get_analog_data() if item["pack_id"] == pack)[key]), metric
+        assert state.attributes.get("unit_of_measurement") == unit
+    for metric in JK_SETTING_FLAGS:
+        assert _state(hass, entry, "binary_sensor", f"pack_{pack}_{metric}").state in ("on", "off")
+    # The captured packs have LCD always on (bit 4) set and heating (bit 0) clear.
+    assert _state(hass, entry, "binary_sensor", f"pack_{pack}_jk_lcd_always_on").state == "on"
+    assert _state(hass, entry, "binary_sensor", f"pack_{pack}_jk_heating_function").state == "off"
+
+
+async def test_diagnostics(hass, jk):
+    entry, _coordinator, _bms = jk
+    expected = {
+        "fault_count": "43",
+        "system_uptime": "6820.8",
+        "bms_clock": "2026-10-30 21:21:07",
+        "cycle_capacity": "27335.4",
+    }
+    assert {key: _state(hass, entry, "sensor", f"pack_0_{key}").state for key in expected} == expected
+
+
+async def test_the_copy_of_the_mos_temperature_is_not_a_probe(hass, jk):
+    entry, _coordinator, _bms = jk
+    registry = er.async_get(hass)
+    probes = [
+        number
+        for number in range(1, 7)
+        if registry.async_get_entity_id("sensor", DOMAIN, f"{entry.entry_id}_pack_0_temp_{number}")
+    ]
+    assert probes == [1, 2, 4, 5]
+    assert _state(hass, entry, "sensor", "pack_0_temp_5").state == "18.7"
+    assert _state(hass, entry, "sensor", "pack_0_mos_temperature").state == "19.3"

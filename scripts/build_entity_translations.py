@@ -585,12 +585,14 @@ def entity_block(lang):
     labels = dict(PACK[lang])
     labels.update(extra[lang])
     labels.update(readonly[lang])
+    jk = json.loads((ROOT.parents[1] / "scripts" / "jk_labels.json").read_text())
+    labels.update(jk[lang]["sensor"])
     sensors = names(labels)
     sensors.update(names(TOTAL[lang]))
     number_keys = list(NUMBER_KEYS) + [key for key in extra["en"] if key not in NUMBER_KEYS]
     return {
         "sensor": sensors,
-        "binary_sensor": names(BINARY[lang]),
+        "binary_sensor": names({**BINARY[lang], **jk[lang]["binary_sensor"]}),
         "number": names({key: labels[key] for key in number_keys}),
         "switch": names({key: BINARY[lang][key] for key in SWITCH_KEYS}),
         "select": {

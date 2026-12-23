@@ -6,6 +6,12 @@ import logging
 import threading
 import time
 
+from .jk_values import battery_temperatures, clock_text, probe_3_differs, uptime_hours
+
+# Without any data, or with data that holds no valid frame, for this long: open a new connection.
+SILENT_SECONDS = 15
+UNREADABLE_SECONDS = 45
+
 class JKBMS485:
     """
     JK BMS RS485 Communication Class
@@ -47,6 +53,7 @@ class JKBMS485:
         self.setup_cache = {}   # dict of pack_id -> setup_dict
         self.static_cache = {}  # dict of pack_id -> static_dict
         # Cache of dynamic frames to avoid pack count/data fluctuations
+        self.real_probe_3 = set()  # packs whose probe 3 is not a copy of the MOS temperature
         self.dynamic_cache = {} # dict of pack_id -> (dynamic_dict, timestamp)
         
         # Thread safety lock and background listener thread
@@ -163,6 +170,17 @@ class JKBMS485:
                 if res:
                     self.static_cache[pack_id] = res
 
+    def _reset_link(self, reason):
+        """Close the connection and open a new one."""
+        if (note := self.bms_comm.problem_note("jk_silent")) is not None:
+            self.logger.warning(f"{reason}, forcing connection reset...{note}")
+        self.bms_comm.disconnect()
+        time.sleep(1.0)
+        if self.bms_comm.connect():
+            self.logger.info("Reconnected successfully after timeout")
+        elif (note := self.bms_comm.problem_note("jk_silent_reconnect")) is not None:
+            self.logger.error(f"Failed to reconnect after timeout{note}")
+
     def _read_loop(self):
         """
         Background listener thread loop.
@@ -171,7 +189,9 @@ class JKBMS485:
         """
         self.logger.info("JK BMS background listener thread started")
         buffer = b''
-        last_data_time = time.time()
+        # Only a frame that passed its checksum proves the link works. A dongle can keep
+        # sending unreadable bytes, for example after a wrong serial setting or a hang.
+        last_data_time = last_frame_time = time.time()
         
         while self.running:
             try:
@@ -211,6 +231,7 @@ class JKBMS485:
                             if valid and reg_addr in {0x161C, 0x161E, 0x1620}:
                                 frame = buffer[:300]
                                 self._handle_valid_frame(frame, reg_addr, pack_id)
+                                last_frame_time = time.time()
                                 buffer = buffer[offset + 8:]
                                 matched = True
                                 break
@@ -221,18 +242,17 @@ class JKBMS485:
                             buffer = buffer[2:]
                 else:
                     # No data received, sleep a bit to prevent high CPU usage
-                    if time.time() - last_data_time > 15.0:
-                        if (note := self.bms_comm.problem_note("jk_silent")) is not None:
-                            self.logger.warning(f"No data received for 15s, forcing connection reset...{note}")
-                        self.bms_comm.disconnect()
-                        time.sleep(1.0)
-                        if self.bms_comm.connect():
-                            self.logger.info("Reconnected successfully after timeout")
-                        elif (note := self.bms_comm.problem_note("jk_silent_reconnect")) is not None:
-                            self.logger.error(f"Failed to reconnect after timeout{note}")
-                        last_data_time = time.time()
-                    else:
-                        time.sleep(0.05)
+                    time.sleep(0.05)
+
+                now = time.time()
+                if now - last_data_time > SILENT_SECONDS:
+                    self._reset_link(f"No data received for {SILENT_SECONDS}s")
+                elif now - last_frame_time > UNREADABLE_SECONDS:
+                    self._reset_link(f"Data arrives, but no readable JK frame for {UNREADABLE_SECONDS}s")
+                else:
+                    continue
+                buffer = b''
+                last_data_time = last_frame_time = time.time()
             except Exception as e:
                 self.logger.error(f"Error in background listener thread: {e}", exc_info=True)
                 time.sleep(1.0)
@@ -944,14 +964,12 @@ class JKBMS485:
             if 'cell_resistances' in dynamic:
                 pack_data['cell_resistances'] = dynamic['cell_resistances']
 
-            # Temperatures (Protocol specifies Bat1-5 and MOS)
-            temps = []
-            for key in ['temp_bat1', 'temp_bat2', 'temp_bat3', 'temp_bat4', 'temp_bat5', 'temp_mos']:
-                val = dynamic.get(key)
-                if val is not None and -50 <= val <= 150:
-                    temps.append(round(val, 1))
+            # Battery probes 1-5 in fixed slots; the MOS temperature is a value of its own
+            if probe_3_differs(dynamic):
+                self.real_probe_3.add(pack_id)
+            temps = battery_temperatures(dynamic, pack_id in self.real_probe_3)
             pack_data['temperatures'] = temps
-            pack_data['view_num_temps'] = len(temps)
+            pack_data['view_num_temps'] = sum(temp is not None for temp in temps)
             if dynamic.get('temp_mos') is not None:
                 pack_data['view_mos_temperature'] = round(dynamic['temp_mos'], 1)
 
@@ -976,7 +994,7 @@ class JKBMS485:
             
             pack_data['view_cycle_number'] = dynamic.get('cycle_count', 0)
             if 'cycle_capacity_ah' in dynamic:
-                pack_data['view_cycle_capacity'] = dynamic['cycle_capacity_ah']
+                pack_data['view_cycle_capacity'] = round(dynamic['cycle_capacity_ah'], 1)
             pack_data['view_SOH'] = dynamic.get('soh', 0.0)
 
             if 'total_runtime_s' in dynamic:
@@ -1020,6 +1038,9 @@ class JKBMS485:
             for dyn_k, pac_k in mappings.items():
                 if dyn_k in dynamic:
                     pack_data[pac_k] = dynamic[dyn_k]
+
+            pack_data['view_system_uptime'] = uptime_hours(dynamic.get('sys_run_ticks'))
+            pack_data['view_bms_clock'] = clock_text(dynamic.get('rtc_time'))
 
             # SETUP Data Mapping
             if setup:

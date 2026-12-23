@@ -365,6 +365,99 @@
       "protocol_mode": {
         "name": "Protocol Mode"
       },
+      "jk_cell_uvp_recovery": {
+        "name": "Cell Undervoltage Recovery"
+      },
+      "jk_cell_ovp_recovery": {
+        "name": "Cell Overvoltage Recovery"
+      },
+      "jk_soc_100_voltage": {
+        "name": "SOC 100% Voltage"
+      },
+      "jk_soc_0_voltage": {
+        "name": "SOC 0% Voltage"
+      },
+      "jk_power_off_voltage": {
+        "name": "System Power Off Voltage"
+      },
+      "jk_smart_sleep_voltage": {
+        "name": "Smart Sleep Voltage"
+      },
+      "jk_smart_sleep_time": {
+        "name": "Smart Sleep Time"
+      },
+      "jk_balance_start_voltage": {
+        "name": "Balance Start Voltage"
+      },
+      "jk_balance_trigger_voltage": {
+        "name": "Balance Trigger Voltage"
+      },
+      "jk_max_balance_current": {
+        "name": "Max Balance Current"
+      },
+      "jk_charge_ocp_delay": {
+        "name": "Charge Overcurrent Delay"
+      },
+      "jk_charge_ocp_recovery": {
+        "name": "Charge Overcurrent Recovery Delay"
+      },
+      "jk_discharge_ocp_delay": {
+        "name": "Discharge Overcurrent Delay"
+      },
+      "jk_discharge_ocp_recovery": {
+        "name": "Discharge Overcurrent Recovery Delay"
+      },
+      "jk_short_circuit_delay": {
+        "name": "Short Circuit Delay"
+      },
+      "jk_short_circuit_recovery": {
+        "name": "Short Circuit Recovery Delay"
+      },
+      "jk_precharge_delay": {
+        "name": "Precharge Delay"
+      },
+      "jk_charge_otp": {
+        "name": "Charge Over Temperature Protection"
+      },
+      "jk_charge_otp_recovery": {
+        "name": "Charge Over Temperature Recovery"
+      },
+      "jk_charge_utp": {
+        "name": "Charge Low Temperature Protection"
+      },
+      "jk_charge_utp_recovery": {
+        "name": "Charge Low Temperature Recovery"
+      },
+      "jk_discharge_otp": {
+        "name": "Discharge Over Temperature Protection"
+      },
+      "jk_discharge_otp_recovery": {
+        "name": "Discharge Over Temperature Recovery"
+      },
+      "jk_mos_otp": {
+        "name": "MOS Over Temperature Protection"
+      },
+      "jk_mos_otp_recovery": {
+        "name": "MOS Over Temperature Recovery"
+      },
+      "jk_cell_count": {
+        "name": "Cell Count Setting"
+      },
+      "jk_cell_capacity": {
+        "name": "Cell Design Capacity"
+      },
+      "jk_device_address": {
+        "name": "Device Address"
+      },
+      "fault_count": {
+        "name": "Fault Count"
+      },
+      "system_uptime": {
+        "name": "System Uptime"
+      },
+      "cycle_capacity": {
+        "name": "Total Cycle Capacity"
+      },
       "packs_count": {
         "name": "{device} Packs Count"
       },
@@ -564,6 +657,45 @@
       },
       "balancing_status_active_2": {
         "name": "Active Balance 2 Active"
+      },
+      "jk_charge_switch": {
+        "name": "Charge Switch Setting"
+      },
+      "jk_discharge_switch": {
+        "name": "Discharge Switch Setting"
+      },
+      "jk_balance_switch": {
+        "name": "Balance Switch Setting"
+      },
+      "jk_heating_function": {
+        "name": "Heating Function"
+      },
+      "jk_temp_sensors_disabled": {
+        "name": "Temperature Sensors Disabled"
+      },
+      "jk_gps_heartbeat": {
+        "name": "GPS Heartbeat"
+      },
+      "jk_port_switch_rs485": {
+        "name": "Port Switch RS485"
+      },
+      "jk_lcd_always_on": {
+        "name": "LCD Always On"
+      },
+      "jk_special_charger": {
+        "name": "Special Charger Mode"
+      },
+      "jk_smart_sleep_function": {
+        "name": "Smart Sleep Function"
+      },
+      "jk_pcl_module_disabled": {
+        "name": "PCL Module Disabled"
+      },
+      "jk_timed_data_storage": {
+        "name": "Timed Data Storage"
+      },
+      "jk_charging_float_mode": {
+        "name": "Charging Float Mode"
       }
     },
     "number": {

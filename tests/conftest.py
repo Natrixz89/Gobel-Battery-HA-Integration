@@ -77,6 +77,7 @@ def make_bms():
     bms.REG_SETUP = 0x161E
     bms.REG_DYNAMIC = 0x1620
     bms.pack_energy = {}
+    bms.real_probe_3 = set()
     bms.setup_cache = {}
     bms.static_cache = {}
     bms.dynamic_cache = {}

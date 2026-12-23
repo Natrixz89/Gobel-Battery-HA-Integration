@@ -233,7 +233,8 @@ class GobelBatteryUpdateCoordinator(DataUpdateCoordinator):
 
     def owns_configuration(self, pack_id):
         """True when a write to this pack reaches its own BMS."""
-        return pack_owns_configuration(self.battery_port, pack_id)
+        # Every JK pack broadcasts its own settings, whatever port was chosen in the setup.
+        return self.bms_type == BMS_TYPE_JK_PB or pack_owns_configuration(self.battery_port, pack_id)
 
     @property
     def can_write_config(self):

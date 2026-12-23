@@ -365,6 +365,99 @@
       "protocol_mode": {
         "name": "Protokollmodus"
       },
+      "jk_cell_uvp_recovery": {
+        "name": "Zell-Unterspannung Freigabe"
+      },
+      "jk_cell_ovp_recovery": {
+        "name": "Zell-Überspannung Freigabe"
+      },
+      "jk_soc_100_voltage": {
+        "name": "Spannung bei SOC 100 %"
+      },
+      "jk_soc_0_voltage": {
+        "name": "Spannung bei SOC 0 %"
+      },
+      "jk_power_off_voltage": {
+        "name": "Abschaltspannung"
+      },
+      "jk_smart_sleep_voltage": {
+        "name": "Smart-Sleep-Spannung"
+      },
+      "jk_smart_sleep_time": {
+        "name": "Smart-Sleep-Zeit"
+      },
+      "jk_balance_start_voltage": {
+        "name": "Balancer-Startspannung"
+      },
+      "jk_balance_trigger_voltage": {
+        "name": "Balancer-Auslösespannung"
+      },
+      "jk_max_balance_current": {
+        "name": "Maximaler Balancierstrom"
+      },
+      "jk_charge_ocp_delay": {
+        "name": "Ladeüberstrom Verzögerung"
+      },
+      "jk_charge_ocp_recovery": {
+        "name": "Ladeüberstrom Freigabeverzögerung"
+      },
+      "jk_discharge_ocp_delay": {
+        "name": "Entladeüberstrom Verzögerung"
+      },
+      "jk_discharge_ocp_recovery": {
+        "name": "Entladeüberstrom Freigabeverzögerung"
+      },
+      "jk_short_circuit_delay": {
+        "name": "Kurzschluss Verzögerung"
+      },
+      "jk_short_circuit_recovery": {
+        "name": "Kurzschluss Freigabeverzögerung"
+      },
+      "jk_precharge_delay": {
+        "name": "Vorladeverzögerung"
+      },
+      "jk_charge_otp": {
+        "name": "Laden Übertemperaturgrenze"
+      },
+      "jk_charge_otp_recovery": {
+        "name": "Laden Übertemperatur Freigabe"
+      },
+      "jk_charge_utp": {
+        "name": "Laden Untertemperaturgrenze"
+      },
+      "jk_charge_utp_recovery": {
+        "name": "Laden Untertemperatur Freigabe"
+      },
+      "jk_discharge_otp": {
+        "name": "Entladen Übertemperaturgrenze"
+      },
+      "jk_discharge_otp_recovery": {
+        "name": "Entladen Übertemperatur Freigabe"
+      },
+      "jk_mos_otp": {
+        "name": "MOSFET-Übertemperaturgrenze"
+      },
+      "jk_mos_otp_recovery": {
+        "name": "MOSFET-Übertemperatur Freigabe"
+      },
+      "jk_cell_count": {
+        "name": "Eingestellte Zellenzahl"
+      },
+      "jk_cell_capacity": {
+        "name": "Zellen-Designkapazität"
+      },
+      "jk_device_address": {
+        "name": "Geräteadresse"
+      },
+      "fault_count": {
+        "name": "Fehleranzahl"
+      },
+      "system_uptime": {
+        "name": "Betriebszeit seit Start"
+      },
+      "cycle_capacity": {
+        "name": "Gesamte Zyklenkapazität"
+      },
       "packs_count": {
         "name": "{device} Packanzahl"
       },
@@ -564,6 +657,45 @@
       },
       "balancing_status_active_2": {
         "name": "Aktives Balancing 2 aktiv"
+      },
+      "jk_charge_switch": {
+        "name": "Einstellung Ladeschalter"
+      },
+      "jk_discharge_switch": {
+        "name": "Einstellung Entladeschalter"
+      },
+      "jk_balance_switch": {
+        "name": "Einstellung Balancerschalter"
+      },
+      "jk_heating_function": {
+        "name": "Heizfunktion"
+      },
+      "jk_temp_sensors_disabled": {
+        "name": "Temperatursensoren deaktiviert"
+      },
+      "jk_gps_heartbeat": {
+        "name": "GPS-Heartbeat"
+      },
+      "jk_port_switch_rs485": {
+        "name": "Portumschaltung RS485"
+      },
+      "jk_lcd_always_on": {
+        "name": "LCD immer an"
+      },
+      "jk_special_charger": {
+        "name": "Spezialladegerät-Modus"
+      },
+      "jk_smart_sleep_function": {
+        "name": "Smart-Sleep-Funktion"
+      },
+      "jk_pcl_module_disabled": {
+        "name": "PCL-Modul deaktiviert"
+      },
+      "jk_timed_data_storage": {
+        "name": "Zeitgesteuerte Datenspeicherung"
+      },
+      "jk_charging_float_mode": {
+        "name": "Erhaltungslademodus"
       }
     },
     "number": {
