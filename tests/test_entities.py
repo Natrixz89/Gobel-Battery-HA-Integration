@@ -8,7 +8,7 @@ from homeassistant.helpers import device_registry as dr, entity_registry as er
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from conftest import EXPECTED_AVG, EXPECTED_MAX_CELL, EXPECTED_MIN_CELL, EXPECTED_RESISTANCES, EXPECTED_RUNTIME
-from custom_components.gobel_battery import coordinator as coordinator_module
+from custom_components.gobel_battery import async_remove_config_entry_device, coordinator as coordinator_module
 from custom_components.gobel_battery.const import DOMAIN
 
 
@@ -123,3 +123,18 @@ async def test_every_entity_has_a_translated_name(hass, jk):
     ]
     assert unnamed == []
     assert dr.async_entries_for_config_entry(dr.async_get(hass), entry.entry_id)
+
+
+async def test_only_a_pack_that_is_gone_can_be_deleted(hass, jk):
+    entry, _coordinator, _bms = jk
+    devices = dr.async_get(hass)
+    ghost = devices.async_get_or_create(
+        config_entry_id=entry.entry_id, identifiers={(DOMAIN, f"{entry.entry_id}_pack_7")}
+    )
+    assert await async_remove_config_entry_device(hass, entry, ghost) is True
+    for suffix in ("pack_0", "pack_1", "total"):
+        ident = (DOMAIN, f"{entry.entry_id}_{suffix}")
+        device = next(
+            item for item in dr.async_entries_for_config_entry(devices, entry.entry_id) if ident in item.identifiers
+        )
+        assert await async_remove_config_entry_device(hass, entry, device) is False
