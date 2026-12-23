@@ -693,6 +693,39 @@
       },
       "jk_charging_float_mode": {
         "name": "Modo de carga flotante"
+      },
+      "alarm_aux_cpu": {
+        "name": "Fallo de comunicación de la CPU auxiliar"
+      },
+      "alarm_cell_uvp_2": {
+        "name": "Protección de subtensión de celda (nivel 2)"
+      },
+      "alarm_battery_ovp_2": {
+        "name": "Protección de sobretensión total (nivel 2)"
+      },
+      "alarm_battery_uvp_2": {
+        "name": "Protección de subtensión total (nivel 2)"
+      },
+      "alarm_charge_ocp_2": {
+        "name": "Protección de sobrecorriente de carga (nivel 2)"
+      },
+      "alarm_discharge_ocp_2": {
+        "name": "Protección de sobrecorriente de descarga (nivel 2)"
+      },
+      "alarm_gps": {
+        "name": "GPS desconectado"
+      },
+      "alarm_password": {
+        "name": "Recordatorio de cambio de contraseña"
+      },
+      "alarm_discharge_activation": {
+        "name": "Fallo de activación de descarga"
+      },
+      "alarm_parallel_module": {
+        "name": "Fallo del módulo paralelo"
+      },
+      "alarm_balance_wire": {
+        "name": "Fallo de cable de balanceo"
       }
     },
     "number": {

@@ -693,6 +693,39 @@
       },
       "jk_charging_float_mode": {
         "name": "充电浮充模式"
+      },
+      "alarm_aux_cpu": {
+        "name": "辅助CPU通信故障"
+      },
+      "alarm_cell_uvp_2": {
+        "name": "单体欠压保护(二级)"
+      },
+      "alarm_battery_ovp_2": {
+        "name": "总压过高保护(二级)"
+      },
+      "alarm_battery_uvp_2": {
+        "name": "总压过低保护(二级)"
+      },
+      "alarm_charge_ocp_2": {
+        "name": "充电过流保护(二级)"
+      },
+      "alarm_discharge_ocp_2": {
+        "name": "放电过流保护(二级)"
+      },
+      "alarm_gps": {
+        "name": "GPS已断开"
+      },
+      "alarm_password": {
+        "name": "密码修改提醒"
+      },
+      "alarm_discharge_activation": {
+        "name": "放电激活失败"
+      },
+      "alarm_parallel_module": {
+        "name": "并联模块故障"
+      },
+      "alarm_balance_wire": {
+        "name": "均衡线故障"
       }
     },
     "number": {

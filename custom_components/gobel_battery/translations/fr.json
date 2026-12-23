@@ -693,6 +693,39 @@
       },
       "jk_charging_float_mode": {
         "name": "Mode de charge floating"
+      },
+      "alarm_aux_cpu": {
+        "name": "Défaut de communication du CPU auxiliaire"
+      },
+      "alarm_cell_uvp_2": {
+        "name": "Protection sous-tension cellule (niveau 2)"
+      },
+      "alarm_battery_ovp_2": {
+        "name": "Protection surtension totale (niveau 2)"
+      },
+      "alarm_battery_uvp_2": {
+        "name": "Protection sous-tension totale (niveau 2)"
+      },
+      "alarm_charge_ocp_2": {
+        "name": "Protection surintensité de charge (niveau 2)"
+      },
+      "alarm_discharge_ocp_2": {
+        "name": "Protection surintensité de décharge (niveau 2)"
+      },
+      "alarm_gps": {
+        "name": "GPS déconnecté"
+      },
+      "alarm_password": {
+        "name": "Rappel de changement de mot de passe"
+      },
+      "alarm_discharge_activation": {
+        "name": "Échec d'activation de la décharge"
+      },
+      "alarm_parallel_module": {
+        "name": "Défaut du module parallèle"
+      },
+      "alarm_balance_wire": {
+        "name": "Défaut de fil d'équilibrage"
       }
     },
     "number": {

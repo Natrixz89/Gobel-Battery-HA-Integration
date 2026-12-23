@@ -55,6 +55,21 @@ JK_SETTING_FLAGS = {
     "jk_charging_float_mode": ("view_func_bit_field", 9),
 }
 
+# Alarm bits that the shared protection sensors do not cover: key -> bit of the alarm field.
+# "2nd" is the second, more severe protection level of the BMS.
+JK_ALARM_BITS = {
+    "alarm_aux_cpu": 10,
+    "alarm_cell_uvp_2": 11,
+    "alarm_battery_ovp_2": 12,
+    "alarm_battery_uvp_2": 13,
+    "alarm_charge_ocp_2": 14,
+    "alarm_discharge_ocp_2": 15,
+    "alarm_gps": 18,
+    "alarm_password": 19,
+    "alarm_discharge_activation": 20,
+    "alarm_parallel_module": 23,
+}
+
 # The BMS counts its clock in seconds from this moment.
 _CLOCK_START = datetime(2020, 1, 1)
 
@@ -69,6 +84,15 @@ def setting_flag(pack, metric):
     if value is None:
         return None
     return bool(value) if bit is None else bool(value >> bit & 1)
+
+
+def alarm_state(dynamic):
+    """The alarms of JK_ALARM_BITS plus the balance wires. Empty when the frame has no alarm field."""
+    bits = dynamic.get("alarm_bits")
+    state = {} if bits is None else {key: bool(bits >> bit & 1) for key, bit in JK_ALARM_BITS.items()}
+    if dynamic.get("wire_alarm") is not None:
+        state["alarm_balance_wire"] = dynamic["wire_alarm"] != 0
+    return state
 
 
 def clock_text(seconds):

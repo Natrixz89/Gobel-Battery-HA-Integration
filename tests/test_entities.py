@@ -10,7 +10,7 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry
 from conftest import EXPECTED_AVG, EXPECTED_MAX_CELL, EXPECTED_MIN_CELL, EXPECTED_RESISTANCES, EXPECTED_RUNTIME
 from custom_components.gobel_battery import async_remove_config_entry_device, coordinator as coordinator_module
 from custom_components.gobel_battery.const import DOMAIN
-from custom_components.gobel_battery.jk_values import JK_SETTING_FLAGS, JK_SETTINGS
+from custom_components.gobel_battery.jk_values import JK_ALARM_BITS, JK_SETTING_FLAGS, JK_SETTINGS
 
 
 @pytest.fixture
@@ -178,3 +178,22 @@ async def test_the_copy_of_the_mos_temperature_is_not_a_probe(hass, jk):
     assert probes == [1, 2, 4, 5]
     assert _state(hass, entry, "sensor", "pack_0_temp_5").state == "18.7"
     assert _state(hass, entry, "sensor", "pack_0_mos_temperature").state == "19.3"
+
+
+async def test_each_missing_alarm_bit_turns_on_its_own_sensor_only(hass, jk, dynamic_frames):
+    import struct
+
+    entry, coordinator, bms = jk
+    keys = [*JK_ALARM_BITS, "alarm_balance_wire"]
+    assert {_state(hass, entry, "binary_sensor", f"pack_0_alarm_state_{key}").state for key in keys} == {"off"}
+    for key in keys:
+        frame = bytearray(dynamic_frames[0][-1])
+        if key == "alarm_balance_wire":
+            struct.pack_into("<I", frame, 146, 1 << 4)
+        else:
+            struct.pack_into("<I", frame, 166, 1 << JK_ALARM_BITS[key])
+        bms._handle_valid_frame(bytes(frame), 0x1620, 0)
+        await coordinator.async_refresh()
+        await hass.async_block_till_done()
+        on = [k for k in keys if _state(hass, entry, "binary_sensor", f"pack_0_alarm_state_{k}").state == "on"]
+        assert on == [key]

@@ -576,8 +576,9 @@ class GobelBatteryUpdateCoordinator(DataUpdateCoordinator):
                 pack["view_cumulative_charge_ah"] = None
             if not discharge_from_bms:
                 pack["view_cumulative_discharge_ah"] = None
-            slot["charged"] = round(float(charged), 3)
-            slot["discharged"] = round(float(discharged), 3)
+            # Not rounded: one 5 s poll at 100 W adds only 0.00014 kWh, which rounding would drop.
+            slot["charged"] = float(charged)
+            slot["discharged"] = float(discharged)
             pack["view_energy_charged"] = slot["charged"]
             pack["view_energy_discharged"] = slot["discharged"]
             pack["energy_source"] = source

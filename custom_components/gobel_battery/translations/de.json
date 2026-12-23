@@ -696,6 +696,39 @@
       },
       "jk_charging_float_mode": {
         "name": "Erhaltungslademodus"
+      },
+      "alarm_aux_cpu": {
+        "name": "Hilfsprozessor-Kommunikationsfehler"
+      },
+      "alarm_cell_uvp_2": {
+        "name": "Zell-Unterspannungsschutz (Stufe 2)"
+      },
+      "alarm_battery_ovp_2": {
+        "name": "Gesamt-Überspannungsschutz (Stufe 2)"
+      },
+      "alarm_battery_uvp_2": {
+        "name": "Gesamt-Unterspannungsschutz (Stufe 2)"
+      },
+      "alarm_charge_ocp_2": {
+        "name": "Ladeüberstromschutz (Stufe 2)"
+      },
+      "alarm_discharge_ocp_2": {
+        "name": "Entladeüberstromschutz (Stufe 2)"
+      },
+      "alarm_gps": {
+        "name": "GPS getrennt"
+      },
+      "alarm_password": {
+        "name": "Erinnerung Passwortänderung"
+      },
+      "alarm_discharge_activation": {
+        "name": "Entladeaktivierung fehlgeschlagen"
+      },
+      "alarm_parallel_module": {
+        "name": "Parallelmodul-Fehler"
+      },
+      "alarm_balance_wire": {
+        "name": "Balancerkabel-Fehler"
       }
     },
     "number": {

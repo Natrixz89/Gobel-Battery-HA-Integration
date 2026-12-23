@@ -6,7 +6,7 @@ import logging
 import threading
 import time
 
-from .jk_values import battery_temperatures, clock_text, probe_3_differs, uptime_hours
+from .jk_values import alarm_state, battery_temperatures, clock_text, probe_3_differs, uptime_hours
 
 # Without any data, or with data that holds no valid frame, for this long: open a new connection.
 SILENT_SECONDS = 15
@@ -1314,6 +1314,7 @@ class JKBMS485:
                     'fault_NTC': alarm_bits.get('Temperature sensor anomaly', False) or alarm_bits.get('Bat temp sensor anomaly', False),
                 },
             }
+            pack_warning['alarm_state'] = alarm_state(dynamic)
             warning_data.append(pack_warning)
 
         self.logger.debug(f"warning data parsed: {warning_data}")

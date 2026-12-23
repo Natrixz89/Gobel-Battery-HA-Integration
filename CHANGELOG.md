@@ -4,6 +4,14 @@ description:
 
 # Changelog
 
+## [2.7.0] - 2026-12-23
+### Fixed
+-   [JKBMS] Energy charged and discharged count correctly. The counter was rounded to 1 Wh after every poll, so with a 5 s poll a pack below about 360 W counted nothing and a higher power was counted up to 44 % wrong. Other packs without a BMS energy counter had the same fault.
+### Added
+-   [JKBMS] The alarms that were missing: the second protection level for cell undervoltage, total over- and undervoltage and charge and discharge overcurrent, plus auxiliary CPU, parallel module, discharge activation, balance wire, GPS and password reminder.
+
+---------------
+
 ## [2.6.0] - 2026-12-23
 ### Added
 -   [JKBMS] The remaining BMS settings of each pack, read-only: 28 sensors (balance, sleep, delay, temperature and recovery values) and 13 on/off settings.

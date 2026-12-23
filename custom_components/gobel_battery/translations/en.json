@@ -696,6 +696,39 @@
       },
       "jk_charging_float_mode": {
         "name": "Charging Float Mode"
+      },
+      "alarm_aux_cpu": {
+        "name": "Aux CPU Communication Fault"
+      },
+      "alarm_cell_uvp_2": {
+        "name": "Cell Under-Voltage Protection (2nd Level)"
+      },
+      "alarm_battery_ovp_2": {
+        "name": "Total Over-Voltage Protection (2nd Level)"
+      },
+      "alarm_battery_uvp_2": {
+        "name": "Total Under-Voltage Protection (2nd Level)"
+      },
+      "alarm_charge_ocp_2": {
+        "name": "Charge Overcurrent Protection (2nd Level)"
+      },
+      "alarm_discharge_ocp_2": {
+        "name": "Discharge Overcurrent Protection (2nd Level)"
+      },
+      "alarm_gps": {
+        "name": "GPS Disconnected"
+      },
+      "alarm_password": {
+        "name": "Password Change Reminder"
+      },
+      "alarm_discharge_activation": {
+        "name": "Discharge Activation Failure"
+      },
+      "alarm_parallel_module": {
+        "name": "Parallel Module Fault"
+      },
+      "alarm_balance_wire": {
+        "name": "Balance Wire Fault"
       }
     },
     "number": {

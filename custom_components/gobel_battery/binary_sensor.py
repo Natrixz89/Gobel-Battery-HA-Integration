@@ -48,6 +48,20 @@ BINARY_SENSORS_METADATA = {
         "fault_discharge_MOS": ("Discharge MOS Fault", BinarySensorDeviceClass.PROBLEM, EntityCategory.DIAGNOSTIC),
         "fault_charge_MOS": ("Charge MOS Fault", BinarySensorDeviceClass.PROBLEM, EntityCategory.DIAGNOSTIC),
     },
+    # JK only.
+    "alarm_state": {
+        "alarm_aux_cpu": ("Aux CPU Communication Fault", BinarySensorDeviceClass.PROBLEM, EntityCategory.DIAGNOSTIC),
+        "alarm_cell_uvp_2": ("Cell Under-Voltage Protection (2nd Level)", BinarySensorDeviceClass.PROBLEM, EntityCategory.DIAGNOSTIC),
+        "alarm_battery_ovp_2": ("Total Over-Voltage Protection (2nd Level)", BinarySensorDeviceClass.PROBLEM, EntityCategory.DIAGNOSTIC),
+        "alarm_battery_uvp_2": ("Total Under-Voltage Protection (2nd Level)", BinarySensorDeviceClass.PROBLEM, EntityCategory.DIAGNOSTIC),
+        "alarm_charge_ocp_2": ("Charge Overcurrent Protection (2nd Level)", BinarySensorDeviceClass.PROBLEM, EntityCategory.DIAGNOSTIC),
+        "alarm_discharge_ocp_2": ("Discharge Overcurrent Protection (2nd Level)", BinarySensorDeviceClass.PROBLEM, EntityCategory.DIAGNOSTIC),
+        "alarm_gps": ("GPS Disconnected", None, EntityCategory.DIAGNOSTIC),
+        "alarm_password": ("Password Change Reminder", None, EntityCategory.DIAGNOSTIC),
+        "alarm_discharge_activation": ("Discharge Activation Failure", BinarySensorDeviceClass.PROBLEM, EntityCategory.DIAGNOSTIC),
+        "alarm_parallel_module": ("Parallel Module Fault", BinarySensorDeviceClass.PROBLEM, EntityCategory.DIAGNOSTIC),
+        "alarm_balance_wire": ("Balance Wire Fault", BinarySensorDeviceClass.PROBLEM, EntityCategory.DIAGNOSTIC),
+    },
     "instruction_state": {
         "status_heating": ("Heating Switch Active", BinarySensorDeviceClass.HEAT, EntityCategory.DIAGNOSTIC),
         "status_charger_avaliable": ("Charger Available", BinarySensorDeviceClass.PLUG, EntityCategory.DIAGNOSTIC),
