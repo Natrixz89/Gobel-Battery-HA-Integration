@@ -92,6 +92,15 @@
   },
   "entity": {
     "sensor": {
+      "cell_voltage_avg": {
+        "name": "Cell Voltage Average"
+      },
+      "run_time": {
+        "name": "Runtime"
+      },
+      "cell_resistance": {
+        "name": "Cell {index} Resistance"
+      },
       "voltage": {
         "name": "Voltage"
       },
@@ -394,6 +403,18 @@
       }
     },
     "binary_sensor": {
+      "charge_mos": {
+        "name": "Charge MOS"
+      },
+      "discharge_mos": {
+        "name": "Discharge MOS"
+      },
+      "balance_mos": {
+        "name": "Balance MOS"
+      },
+      "cell_balancing": {
+        "name": "Cell {index} Balancing"
+      },
       "protect_short_circuit": {
         "name": "Short Circuit Protection"
       },

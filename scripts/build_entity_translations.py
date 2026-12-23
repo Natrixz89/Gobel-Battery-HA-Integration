@@ -7,6 +7,9 @@ ROOT = Path(__file__).resolve().parents[1] / "custom_components" / "gobel_batter
 
 PACK = {
     "en": {
+        "cell_voltage_avg": "Cell Voltage Average",
+        "run_time": "Runtime",
+        "cell_resistance": "Cell {index} Resistance",
         "voltage": "Voltage",
         "current": "Current",
         "power": "Power",
@@ -40,6 +43,9 @@ PACK = {
         "temperature": "Temperature {index}",
     },
     "de": {
+        "cell_voltage_avg": "Durchschnittliche Zellspannung",
+        "run_time": "Laufzeit",
+        "cell_resistance": "Zelle {index} Widerstand",
         "voltage": "Spannung",
         "current": "Strom",
         "power": "Leistung",
@@ -73,6 +79,9 @@ PACK = {
         "temperature": "Temperatur {index}",
     },
     "zh-Hans": {
+        "cell_voltage_avg": "平均单体电压",
+        "run_time": "运行时间",
+        "cell_resistance": "单体 {index} 电阻",
         "voltage": "电压",
         "current": "电流",
         "power": "功率",
@@ -106,6 +115,9 @@ PACK = {
         "temperature": "温度 {index}",
     },
     "es": {
+        "cell_voltage_avg": "Voltaje medio de celda",
+        "run_time": "Tiempo de funcionamiento",
+        "cell_resistance": "Celda {index} resistencia",
         "voltage": "Voltaje",
         "current": "Corriente",
         "power": "Potencia",
@@ -139,6 +151,9 @@ PACK = {
         "temperature": "Temperatura {index}",
     },
     "fr": {
+        "cell_voltage_avg": "Tension moyenne des cellules",
+        "run_time": "Durée de fonctionnement",
+        "cell_resistance": "Cellule {index} résistance",
         "voltage": "Tension",
         "current": "Courant",
         "power": "Puissance",
@@ -248,6 +263,10 @@ TOTAL = {
 
 BINARY = {
     "en": {
+        "charge_mos": "Charge MOS",
+        "discharge_mos": "Discharge MOS",
+        "balance_mos": "Balance MOS",
+        "cell_balancing": "Cell {index} Balancing",
         "protect_short_circuit": "Short Circuit Protection",
         "protect_high_discharge_current": "Discharge Overcurrent Protection",
         "protect_high_charge_current": "Charge Overcurrent Protection",
@@ -300,6 +319,10 @@ BINARY = {
         "balancing_status_active_2": "Active Balance 2 Active",
     },
     "de": {
+        "charge_mos": "Lade-MOSFET",
+        "discharge_mos": "Entlade-MOSFET",
+        "balance_mos": "Balancer-MOSFET",
+        "cell_balancing": "Zelle {index} Balancing",
         "protect_short_circuit": "Kurzschlussschutz",
         "protect_high_discharge_current": "Entladeüberstromschutz",
         "protect_high_charge_current": "Ladeüberstromschutz",
@@ -352,6 +375,10 @@ BINARY = {
         "balancing_status_active_2": "Aktives Balancing 2 aktiv",
     },
     "zh-Hans": {
+        "charge_mos": "充电MOS",
+        "discharge_mos": "放电MOS",
+        "balance_mos": "均衡MOS",
+        "cell_balancing": "单体 {index} 均衡",
         "protect_short_circuit": "短路保护",
         "protect_high_discharge_current": "放电过流保护",
         "protect_high_charge_current": "充电过流保护",
@@ -404,6 +431,10 @@ BINARY = {
         "balancing_status_active_2": "主动均衡 2 开启",
     },
     "es": {
+        "charge_mos": "MOSFET de carga",
+        "discharge_mos": "MOSFET de descarga",
+        "balance_mos": "MOSFET de balanceo",
+        "cell_balancing": "Celda {index} balanceo",
         "protect_short_circuit": "Protección de cortocircuito",
         "protect_high_discharge_current": "Protección de sobrecorriente de descarga",
         "protect_high_charge_current": "Protección de sobrecorriente de carga",
@@ -456,6 +487,10 @@ BINARY = {
         "balancing_status_active_2": "Balanceo activo 2 activo",
     },
     "fr": {
+        "charge_mos": "MOSFET de charge",
+        "discharge_mos": "MOSFET de décharge",
+        "balance_mos": "MOSFET d'équilibrage",
+        "cell_balancing": "Cellule {index} équilibrage",
         "protect_short_circuit": "Protection court-circuit",
         "protect_high_discharge_current": "Protection surintensité de décharge",
         "protect_high_charge_current": "Protection surintensité de charge",

@@ -89,6 +89,15 @@
   },
   "entity": {
     "sensor": {
+      "cell_voltage_avg": {
+        "name": "平均单体电压"
+      },
+      "run_time": {
+        "name": "运行时间"
+      },
+      "cell_resistance": {
+        "name": "单体 {index} 电阻"
+      },
       "voltage": {
         "name": "电压"
       },
@@ -391,6 +400,18 @@
       }
     },
     "binary_sensor": {
+      "charge_mos": {
+        "name": "充电MOS"
+      },
+      "discharge_mos": {
+        "name": "放电MOS"
+      },
+      "balance_mos": {
+        "name": "均衡MOS"
+      },
+      "cell_balancing": {
+        "name": "单体 {index} 均衡"
+      },
       "protect_short_circuit": {
         "name": "短路保护"
       },

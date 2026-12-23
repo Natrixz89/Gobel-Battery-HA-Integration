@@ -9,6 +9,7 @@ from homeassistant.helpers.entity import EntityCategory
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .const import BMS_TYPE_JK_PB, DOMAIN
+from .pack_values import MOS_STATE_KEYS, find_pack, mos_state
 from .stale_entities import pack_is_fresh, remove_stale
 
 _LOGGER = logging.getLogger(__name__)
@@ -138,6 +139,10 @@ async def async_setup_entry(
                 (p for p in (coordinator.data or {}).get("analog", []) if p.get("pack_id") == pack_id),
                 None,
             )
+            if coordinator.bms_type == BMS_TYPE_JK_PB:
+                for key in MOS_STATE_KEYS:
+                    if mos_state(analog, key) is not None and _take(pack_id, key):
+                        new_entities.append(GobelBatteryMosBinarySensor(coordinator, pack_id, key))
             cell_warnings = warning_pack.get("cell_voltage_warnings") or []
             temp_warnings = warning_pack.get("temp_sensor_warnings") or []
             temps = (analog or {}).get("temperatures") or []
@@ -301,6 +306,36 @@ class GobelBatteryBinarySensor(CoordinatorEntity, BinarySensorEntity):
         if not isinstance(sub_data, dict) or self._key not in sub_data:
             return None
         return bool(sub_data.get(self._key))
+
+
+class GobelBatteryMosBinarySensor(CoordinatorEntity, BinarySensorEntity):
+    """Observed JK MOS state (charge, discharge, balance). Read-only."""
+
+    _attr_device_class = BinarySensorDeviceClass.RUNNING
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+
+    def __init__(self, coordinator, pack_id, key):
+        super().__init__(coordinator)
+        self.pack_id = pack_id
+        self._key = key
+        self._attr_has_entity_name = True
+        self._attr_translation_key = key
+        self._attr_unique_id = f"{coordinator.entry.entry_id}_pack_{pack_id}_{key}"
+
+    @property
+    def device_info(self):
+        return self.coordinator.pack_device_info(self.pack_id)
+
+    def _pack(self):
+        return find_pack((self.coordinator.data or {}).get("analog"), self.pack_id)
+
+    @property
+    def available(self) -> bool:
+        return super().available and self._pack() is not None
+
+    @property
+    def is_on(self):
+        return mos_state(self._pack(), self._key)
 
 
 class GobelBatteryIndexedWarningSensor(CoordinatorEntity, BinarySensorEntity):

@@ -89,6 +89,15 @@
   },
   "entity": {
     "sensor": {
+      "cell_voltage_avg": {
+        "name": "Voltaje medio de celda"
+      },
+      "run_time": {
+        "name": "Tiempo de funcionamiento"
+      },
+      "cell_resistance": {
+        "name": "Celda {index} resistencia"
+      },
       "voltage": {
         "name": "Voltaje"
       },
@@ -391,6 +400,18 @@
       }
     },
     "binary_sensor": {
+      "charge_mos": {
+        "name": "MOSFET de carga"
+      },
+      "discharge_mos": {
+        "name": "MOSFET de descarga"
+      },
+      "balance_mos": {
+        "name": "MOSFET de balanceo"
+      },
+      "cell_balancing": {
+        "name": "Celda {index} balanceo"
+      },
       "protect_short_circuit": {
         "name": "Protección de cortocircuito"
       },
